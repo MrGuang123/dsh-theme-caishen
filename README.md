@@ -48,22 +48,24 @@ DSH `0.2.2-rc.2` 更换了客户端 bundle 的压缩格式，旧检查工具无�
 ### 在 DSH 中安装
 
 1. 打开侧栏「插件」→「添加插件」。
-2. DSH `0.3.0-rc.1` 请填写 `dsh-theme-caishen-0.2.6.tgz` 的绝对路径。可以在本仓库运行 `npm pack` 生成此文件。DSH `0.2.x` 也可以使用已发布的 `0.2.5` 标签地址。
+2. 填写以下 GitHub 地址并点击「安装」。
 
    ```text
-   git+https://github.com/MrGuang123/dsh-theme-caishen.git#v0.2.5
+   git+https://github.com/MrGuang123/dsh-theme-caishen.git#v0.2.6
    ```
 
 3. 安装完成后点击「立即启用」。如 DSH 提示需要重启，按提示操作。
 
 推荐使用带版本标签的地址，便于复现问题和回退；直接使用仓库地址会跟随默认分支的内容。
 
+从旧版升级时，先在「插件」页卸载旧版，再用以上地址安装 `0.2.6`。
+
 ### 使用命令行安装
 
-DSH `0.3.0-rc.1` 可以将以下命令中的地址换成 `dsh-theme-caishen-0.2.6.tgz` 的绝对路径。DSH `0.2.x` 可以直接使用示例中的标签地址。
+使用 DSH 的插件命令安装到所需的 profile。
 
 ```bash
-dsh plugin --profile web add 'git+https://github.com/MrGuang123/dsh-theme-caishen.git#v0.2.5'
+dsh plugin --profile web add 'git+https://github.com/MrGuang123/dsh-theme-caishen.git#v0.2.6'
 ```
 
 将 `web` 换成实际使用的 CLI profile 名称；桌面端用户建议直接从「插件」页面安装。随后按命令提示完成操作，并在 DSH「插件」页面确认本主题已启用。无需自行运行 `pnpm add` 或手工修改 profile 文件。
