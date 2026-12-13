@@ -2,15 +2,15 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {readFile,readdir} from 'node:fs/promises';
-import {readAsar} from './lib/asar.mjs';
+import {hostResources} from './lib/host-resources.mjs';
 const require=createRequire(import.meta.url),{SLOTS}=require('../src/client/adapter/host.cjs');
-const archive=process.argv[2];if(!archive)throw Error('Usage: node scripts/check-host.mjs /path/to/app.asar');
-const root='dsh/node_modules/@deepseek-ai/';
-const names=['dsh-client-ui-conversation','dsh-client-ui-session','dsh-client-ui-workspace','dsh-client-ui-sidebar','dsh-client-ui-settings-shell','dsh-client-ui-settings-general','dsh-client-ui-settings-account','dsh-client-ui-settings','dsh-client-ui-layout','dsh-client-ui-renderer','dsh-client-shortcuts','dsh-client-ui-theme'];
-const code=Object.fromEntries(await Promise.all(names.map(async name=>[name,await readAsar(archive,root+name+'/lib/client.js')])));
-const info=JSON.parse(await readAsar(archive,'dsh/package.json'));
-const verifiedHosts=['0.2.1-rc.5','0.2.2-rc.1','0.2.2-rc.2'];
+const target=process.argv[2];if(!target)throw Error('Usage: node scripts/check-host.mjs <app.asar or npm installation prefix>');
+const readHost=await hostResources(target);
+const info=JSON.parse(await readHost('dsh','package.json'));
+const verifiedHosts=['0.2.1-rc.5','0.2.2-rc.1','0.2.2-rc.2','0.3.0-rc.1'];
 assert.ok(verifiedHosts.includes(info.version),'host '+info.version+' is not a verified target; update this list and engines.dsh after testing');
+const names=['dsh-client-ui-conversation','dsh-client-ui-session','dsh-client-ui-workspace','dsh-client-ui-sidebar','dsh-client-ui-settings-shell','dsh-client-ui-settings-general','dsh-client-ui-settings-account','dsh-client-ui-settings','dsh-client-ui-layout','dsh-client-ui-renderer','dsh-client-shortcuts','dsh-client-ui-theme'];
+const code=Object.fromEntries(await Promise.all(names.map(async name=>[name,await readHost(name,'lib/client.js')])));
 const joined=Object.values(code).join('\n');for(const [slot]of SLOTS)assert.ok(joined.includes('"'+slot+'"')||joined.includes('`'+slot+'`'),'missing slot '+slot);
 for(const [name,patterns]of Object.entries({
  'dsh-client-ui-conversation':[/useInput\(\s*\(?s\)?\s*=>\s*s\s*\)/,/draftRev/,/captureInsertion/,/insertAsyncText/,/data-composer-input/,/data-conversation-region/,/data-conversation-content/,/--dsh-chat-content-width/,/--dsh-composer-side-clearance/],

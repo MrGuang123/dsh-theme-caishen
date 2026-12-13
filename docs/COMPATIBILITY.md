@@ -1,8 +1,6 @@
 # 宿主兼容与复验
 
-DSH `0.2.2-rc.2` 已随 `0.2.5` 通过静态契约、隔离组件浏览器与真实 Web 宿主的安装加载检查；在隔离实例中关闭宿主的预览版说明与「开始使用」登录弹窗后，提示词库可正常打开。尚未完成登录后的全部实机流程，具体范围见[验证记录](VALIDATION.md)。宿主 bundle 压缩格式变化后，检查工具已兼容新旧格式。
-
-当前已验证版本为 DSH `0.2.2-rc.2`，并保留 `0.2.1-rc.5`、`0.2.2-rc.1` 的验证结果；`0.2.4` 的输入卡片与财神响应式布局也在上述三个版本上用宿主 composer CSS 与浏览器夹具复验。`engines.dsh` 为 `>=0.2.1-rc.5 <0.3.0-0`，覆盖 `0.2.x` 的正式版与预发布，不再因 DSH 小版本升级被整体拒绝；`0.3` 及以后需重新验证。`0.2.1` 仍是 DSH `0.2.1-rc.2` 的兼容版本，`0.2.2` 不适用于 rc.2。代码契约核对、独立组件浏览器与真实安装是三类证据，不能互相替代。实际结果见 [验证记录](VALIDATION.md)。
+主题 `0.2.6` 的宿主范围为 `>=0.2.1-rc.5 <0.3.0-0 || 0.3.0-rc.1`。已验证 DSH `0.2.1-rc.5`、`0.2.2-rc.1`、`0.2.2-rc.2` 与 `0.3.0-rc.1`。使用 DSH `0.2.1-rc.2` 时请安装主题 `0.2.1`。各版本的静态契约、浏览器夹具与隔离 Web 实装结果见 [验证记录](VALIDATION.md)。
 
 ## 适配边界
 
@@ -10,9 +8,9 @@ DSH `0.2.2-rc.2` 已随 `0.2.5` 通过静态契约、隔离组件浏览器与真
 - 根 hook `useWorkspaces` 的 `items[].workspaceId` 是项目持久 ID，`sessionIds` 为会话归属；只有唯一匹配且 ID 合法时才开放项目库。不能从目录名、路径或会话标题猜 ID。未取得身份时全局库仍可用。
 - 宿主私有 CSS 类名片段全部集中在 `styles/host-adapter.css`，其余样式维护主题自身类名；这些片段没有稳定 API 承诺，升级必须复验。侧栏根节点不再使用 CSS module 哈希，改为稳定插槽出口 `[data-slot="sidebar"] > div`；`data-slot` 由宿主 slot 渲染器提供，主题只依赖该公开 DOM 契约。
 - 已有会话的输入卡片布局读取宿主 `--dsh-chat-content-width`（缺失时回退 `--dsh-composer-card-max-width`）和 `--dsh-composer-side-clearance`（缺失时回退 0），财神以 `[data-conversation-content]` 为缩放边界；缺少该边界时退回 `[data-conversation-region="composer"]`。
-- `scripts/check-host.mjs` 只读指定 `app.asar` 内的已验证版本、十个插槽、slot 出口、输入、工作区、快捷键、主题与 9 个 CSS 类名片段，并校验 composer 布局变量和 `data-conversation-content`；它同时阻止私有类选择器散落回其他文件。静态匹配通过不证明行为正确。
+- `scripts/check-host.mjs` 从指定的 `app.asar` 或 npm 安装目录读取宿主版本、十个插槽、slot 出口、输入、工作区、快捷键、主题与 9 个 CSS 类名片段，并校验 composer 布局变量和 `data-conversation-content`。它同时检查私有类选择器是否都放在 `host-adapter.css`。
 - DSH `0.2.2-rc.1` 的十个插槽、`ui-slots` 注册与选举语义、`inputActions`、`theme.overrideTokens` 均与 `0.2.1-rc.5` 一致；标准 props 只新增可选 `useContextMenu`，locale 只新增可选语言。composer 变成 sticky 合成层后，主题弹窗继续使用原生 `<dialog>.showModal()` 顶层渲染，不依赖 `position: fixed`。
-- `scripts/lib/browser-fixture.mjs` 从目标 `app.asar` 的 composer CSS 自动读取 CSS module 前缀，不再硬编码 `yhfFVG`；`scripts/lib/browser-runtime.mjs` 同时识别 `0.2.2` 前端 bundle 的 React 18.3.1 布局与旧版提取路径，避免宿主重新构建后夹具先于插件失效。
+- 浏览器夹具从宿主 composer CSS 读取 CSS module 前缀。它支持 `0.2.x` 前端 bundle 中的 React 18 和 `0.3.0-rc.1` 的独立 React 19 包，并在浏览器验收结果中记录实际版本。
 
 ## 可复现组件浏览器
 
@@ -22,6 +20,7 @@ DSH `0.2.2-rc.2` 已随 `0.2.5` 通过静态契约、隔离组件浏览器与真
 npm run build
 npm run check:release
 npm run check:host -- '/path/to/DeepSeek Harness.app/Contents/Resources/app.asar'
+npm run check:host -- /path/to/dsh-npm-prefix
 ```
 
 浏览器验收需要外部 Playwright、Chrome 与目标 DSH 的前端运行时，不增加插件的生产依赖：
@@ -33,7 +32,7 @@ CAISHEN_CHROME='/path/to/Chrome' \
 npm run check:browser
 ```
 
-`CAISHEN_QA_RUNTIME` 指向可解析已安装 `playwright` 的包清单；使用 Playwright 自带 Chromium 时可省略 `CAISHEN_CHROME`。脚本从指定宿主静态提取 React/ReactDOM 与真实输入工具栏 CSS，运行本项目的当前 `lib/`，不启动整个宿主、不读用户 profile、不复制宿主运行时进仓库。提取边界不匹配时直接失败，升级后需要维护该适配。
+`CAISHEN_QA_RUNTIME` 指向可解析已安装 `playwright` 的包清单。使用 Playwright 自带 Chromium 时可省略 `CAISHEN_CHROME`。验证 npm 版时，将 `CAISHEN_HOST_ASAR` 换成 `CAISHEN_HOST_DIR`，填写包含 `node_modules/@deepseek-ai/dsh` 的 npm 安装前缀。夹具使用宿主的 React、ReactDOM 和输入工具栏 CSS，加上本项目当前的 `lib/`。
 
 全部页面与静态资源在新的隔离浏览器上下文中拦截到 loopback origin，Web Locks 与 localStorage 为原生浏览器实现；剪贴板为隔离适配器，异常配额由夹具模拟。代表性矩阵包括空白/已有会话、浅/深色、中/英文、1280×900、400×600、1280×500、540×720 与 200% 根字号。截图和机器记录输出到 Git 忽略的 `assets/previews/development/phase56/`。这是组件和契约验证，不称为安装截图。
 

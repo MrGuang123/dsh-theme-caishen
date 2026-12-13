@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import {readAsar} from './asar.mjs';
 
 /** Locate the ESM interop helper (`function name(e,t){…Object.freeze(Object.defineProperty…)`). */
 function esmHelper(code){
@@ -37,13 +36,33 @@ function reactRuntime(code){
   `\nwindow.React=${reactEnd[1]};window.ReactDOM=${domEnd[1]};`;
 }
 
-/** Extract only the shipped React runtime, keeping license notices; never boot host code. */
-export async function browserRuntime(archive){
- const root='dsh/node_modules/@deepseek-ai/dsh-web-frontend/dist/';
- const html=await readAsar(archive,root+'index.html');
+/** Load the React package's shipped chunks in dependency order. */
+async function packagedReact(readHost){
+ const chunks=['client.rolldown-runtime.js','client.react.js','client.react-dom.js','client.react-dom-client.js'];
+ const sources=await Promise.all(chunks.map(file=>readHost('dsh-client-ui-react','lib/'+file)));
+ return `{
+ const modules=new Map();
+ window.__ModuleLoader__={load({chunk,factory}){
+  modules.set('./'+chunk,factory(specifier=>{
+   if(!modules.has(specifier))throw Error('Missing React chunk '+specifier);
+   return modules.get(specifier);
+  }));
+ }};
+ ${sources.join('\n')}
+ window.React=modules.get('./client.react.js');
+ window.ReactDOM=modules.get('./client.react-dom-client.js');
+ delete window.__ModuleLoader__;
+ }`;
+}
+
+/** Extract only the shipped React runtime, keeping license notices. */
+export async function browserRuntime(readHost,version){
+ if(version.startsWith('0.3.'))return packagedReact(readHost);
+ const frontend='dsh-web-frontend';
+ const html=await readHost(frontend,'dist/index.html');
  const src=html.match(/src="([^"]*\/assets\/index-[^"]+\.js)"/)?.[1] || html.match(/src="([^"]*assets\/index-[^"]+\.js)"/)?.[1];
  assert.ok(src,'host frontend index is absent');
- const code=await readAsar(archive,root+'assets/'+src.split('/').pop());
+ const code=await readHost(frontend,'dist/assets/'+src.split('/').pop());
  const helper=code.match(/function P1\(e,t\)\{.*?return Object\.freeze\(Object\.defineProperty\(e,Symbol\.toStringTag,\{value:"Module"\}\)\)\}/s)?.[0];
  const start=code.indexOf('function qs(e){return e&&e.__esModule'),tail='const vC=qs(z7),yC=P1({__proto__:null,default:vC},[z7]);',end=code.indexOf(tail,start);
  if(helper&&start>=0&&end>start)return helper+'\n'+code.slice(start,end+tail.length)+'\nwindow.React=C;window.ReactDOM=yC;';
