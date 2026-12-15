@@ -15,7 +15,7 @@
   },
   "keywords": ["dsh-plugin", "dsh", "deepseek-harness", "theme", "caishen", "prompt-library"],
   "engines": {
-    "dsh": ">=0.2.1-rc.5 <0.3.0-0 || 0.3.0-rc.1"
+    "dsh": ">=0.2.1-rc.5 <0.3.0-0 || >=0.3.0-rc.1 <0.3.1-0"
   },
   "type": "module",
   "main": "lib/index.js",

@@ -7,7 +7,7 @@ const require=createRequire(import.meta.url),{SLOTS}=require('../src/client/adap
 const target=process.argv[2];if(!target)throw Error('Usage: node scripts/check-host.mjs <app.asar or npm installation prefix>');
 const readHost=await hostResources(target);
 const info=JSON.parse(await readHost('dsh','package.json'));
-const verifiedHosts=['0.2.1-rc.5','0.2.2-rc.1','0.2.2-rc.2','0.3.0-rc.1'];
+const verifiedHosts=['0.2.1-rc.5','0.2.2-rc.1','0.2.2-rc.2','0.3.0-rc.1','0.3.0-rc.2'];
 assert.ok(verifiedHosts.includes(info.version),'host '+info.version+' is not a verified target; update this list and engines.dsh after testing');
 const names=['dsh-client-ui-conversation','dsh-client-ui-session','dsh-client-ui-workspace','dsh-client-ui-sidebar','dsh-client-ui-settings-shell','dsh-client-ui-settings-general','dsh-client-ui-settings-account','dsh-client-ui-settings','dsh-client-ui-layout','dsh-client-ui-renderer','dsh-client-shortcuts','dsh-client-ui-theme'];
 const code=Object.fromEntries(await Promise.all(names.map(async name=>[name,await readHost(name,'lib/client.js')])));

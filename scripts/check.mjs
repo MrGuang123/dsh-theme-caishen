@@ -302,6 +302,9 @@ for (const relative of [
 }
 assert.equal(pkg.dsh.bundle.patch, "./cordis.patch.yml");
 assert.equal(pkg.dsh.client.platform, "web");
+const dshBranches = String(pkg.engines?.dsh || "").split(/\s*\|\|\s*/).map((part) => part.trim());
+assert.ok(dshBranches.includes(">=0.2.1-rc.5 <0.3.0-0"), "engines.dsh must preserve the 0.2.x compatibility line");
+assert.ok(dshBranches.includes(">=0.3.0-rc.1 <0.3.1-0"), "engines.dsh must cover the 0.3.0 compatibility line");
 
 const patch = await readFile(join(root, "cordis.patch.yml"), "utf8");
 assert.ok(patch.includes("id: ui-brand-official"), "official brand row override missing");

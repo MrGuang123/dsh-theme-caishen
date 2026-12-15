@@ -1,6 +1,6 @@
 # 宿主兼容与复验
 
-主题 `0.2.6` 的宿主范围为 `>=0.2.1-rc.5 <0.3.0-0 || 0.3.0-rc.1`。已验证 DSH `0.2.1-rc.5`、`0.2.2-rc.1`、`0.2.2-rc.2` 与 `0.3.0-rc.1`。使用 DSH `0.2.1-rc.2` 时请安装主题 `0.2.1`。各版本的静态契约、浏览器夹具与隔离 Web 实装结果见 [验证记录](VALIDATION.md)。
+当前清单的宿主范围为 `>=0.2.1-rc.5 <0.3.0-0 || >=0.3.0-rc.1 <0.3.1-0`。已验证 DSH `0.2.1-rc.5`、`0.2.2-rc.1`、`0.2.2-rc.2`、`0.3.0-rc.1` 与 `0.3.0-rc.2`。使用 DSH `0.2.1-rc.2` 时请安装主题 `0.2.1`。各版本的静态契约、浏览器夹具与隔离 Web 实装结果见 [验证记录](VALIDATION.md)。
 
 ## 适配边界
 
@@ -10,7 +10,7 @@
 - 已有会话的输入卡片布局读取宿主 `--dsh-chat-content-width`（缺失时回退 `--dsh-composer-card-max-width`）和 `--dsh-composer-side-clearance`（缺失时回退 0），财神以 `[data-conversation-content]` 为缩放边界；缺少该边界时退回 `[data-conversation-region="composer"]`。
 - `scripts/check-host.mjs` 从指定的 `app.asar` 或 npm 安装目录读取宿主版本、十个插槽、slot 出口、输入、工作区、快捷键、主题与 9 个 CSS 类名片段，并校验 composer 布局变量和 `data-conversation-content`。它同时检查私有类选择器是否都放在 `host-adapter.css`。
 - DSH `0.2.2-rc.1` 的十个插槽、`ui-slots` 注册与选举语义、`inputActions`、`theme.overrideTokens` 均与 `0.2.1-rc.5` 一致；标准 props 只新增可选 `useContextMenu`，locale 只新增可选语言。composer 变成 sticky 合成层后，主题弹窗继续使用原生 `<dialog>.showModal()` 顶层渲染，不依赖 `position: fixed`。
-- 浏览器夹具从宿主 composer CSS 读取 CSS module 前缀。它支持 `0.2.x` 前端 bundle 中的 React 18 和 `0.3.0-rc.1` 的独立 React 19 包，并在浏览器验收结果中记录实际版本。
+- 浏览器夹具从宿主 composer CSS 读取 CSS module 前缀。它支持 `0.2.x` 前端 bundle 中的 React 18 和 `0.3.0` 系列的独立 React 19 包，并在浏览器验收结果中记录实际版本。
 
 ## 可复现组件浏览器
 
