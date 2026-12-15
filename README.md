@@ -27,6 +27,10 @@
 - 插画、装饰强度、财运/功德开关与专注模式，提供朱红鎏金、青玉暖纸、墨蓝沉香三组强调配色。
 - 界面文案支持中英文；保留原来的书籍、电脑和气泡装饰文字，中文功德入口恢复原图，动态 +1 仍为文字。
 
+### 0.2.7 兼容 DSH 0.3.0-rc.2 并统一 0.3.0 兼容范围
+
+`0.2.7` 核对 DSH `0.3.0-rc.2` 契约并将 `engines.dsh` 放宽为 `>=0.2.1-rc.5 <0.3.0-0 || >=0.3.0-rc.1 <0.3.1-0`（与配套阿财一致），避免 `0.3.0` 系列小更新仅因版本号被插件管理器拒绝；主题运行代码、样式、素材与本地数据不变。
+
 ### 0.2.6 兼容 DSH 0.3.0-rc.1
 
 `0.2.6` 将 DSH `0.3.0-rc.1` 加入兼容范围。隔离 Web 宿主已验证品牌、样式、提示词填入、功德簿和主题外观。浏览器夹具可以加载新版宿主独立打包的 React 19 与输入栏 CSS。
@@ -51,21 +55,21 @@ DSH `0.2.2-rc.2` 更换了客户端 bundle 的压缩格式，旧检查工具无�
 2. 填写以下 GitHub 地址并点击「安装」。
 
    ```text
-   git+https://github.com/MrGuang123/dsh-theme-caishen.git#v0.2.6
+   git+https://github.com/MrGuang123/dsh-theme-caishen.git#v0.2.7
    ```
 
 3. 安装完成后点击「立即启用」。如 DSH 提示需要重启，按提示操作。
 
 推荐使用带版本标签的地址，便于复现问题和回退；直接使用仓库地址会跟随默认分支的内容。
 
-从旧版升级时，先在「插件」页卸载旧版，再用以上地址安装 `0.2.6`。
+从旧版升级时，先在「插件」页卸载旧版，再用以上地址安装 `0.2.7`。
 
 ### 使用命令行安装
 
 使用 DSH 的插件命令安装到所需的 profile。
 
 ```bash
-dsh plugin --profile web add 'git+https://github.com/MrGuang123/dsh-theme-caishen.git#v0.2.6'
+dsh plugin --profile web add 'git+https://github.com/MrGuang123/dsh-theme-caishen.git#v0.2.7'
 ```
 
 将 `web` 换成实际使用的 CLI profile 名称；桌面端用户建议直接从「插件」页面安装。随后按命令提示完成操作，并在 DSH「插件」页面确认本主题已启用。无需自行运行 `pnpm add` 或手工修改 profile 文件。
@@ -219,7 +223,7 @@ macOS 27 的「自动」外观会参考夜览（Night Shift）日程；未设置
 
 开发源码位于 `src/`，`lib/` 为已提交的生成产物；修改源码后执行 `npm run build`。安装和使用插件无需构建或运行 `npm install`。运行包保留实际运行文件，原稿、历史素材、截图及可选 Dock 图标在仓库中查阅和下载；本页使用仓库绝对链接，安装包不重复携带预览图和开发文档。
 
-当前版本为 `0.2.6`。隔离安装结果见验证记录，复验方法见[兼容说明](https://github.com/MrGuang123/dsh-theme-caishen/blob/main/docs/COMPATIBILITY.md)。真实成本、效率和同步的评估见[探索记录](https://github.com/MrGuang123/dsh-theme-caishen/blob/main/docs/EXPLORATION.md)。
+当前版本为 `0.2.7`。隔离安装结果见验证记录，复验方法见[兼容说明](https://github.com/MrGuang123/dsh-theme-caishen/blob/main/docs/COMPATIBILITY.md)。真实成本、效率和同步的评估见[探索记录](https://github.com/MrGuang123/dsh-theme-caishen/blob/main/docs/EXPLORATION.md)。
 
 ## 许可
 

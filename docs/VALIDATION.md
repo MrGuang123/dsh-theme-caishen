@@ -1,9 +1,9 @@
 # 发布验证
 
-## DSH 0.3.0-rc.2 兼容复查（2026-12-15，工作树）
+## DSH 0.3.0-rc.2 兼容复查（2026-12-15，0.2.7）
 
 - 将 `engines.dsh` 从 `>=0.2.1-rc.5 <0.3.0-0 || 0.3.0-rc.1` 放宽为与配套阿财 `dsh-pet-caishen` 一致的 `>=0.2.1-rc.5 <0.3.0-0 || >=0.3.0-rc.1 <0.3.1-0`，并在 `scripts/check.mjs` 新增两段兼容线守卫；主题运行源码（`src/` 与生成的 `lib/client.js`、`lib/client.css`）无需改动。
-- 离线检查：`npm run check:release` 通过，31 个打包文件、压缩包 1,408,462 字节 / 展开 1,666,361 字节、16 个素材路由与静态安全检查全部通过。
+- 离线检查：`npm run check:release` 通过，31 个打包文件、压缩包 1,408,716 字节 / 展开 1,667,314 字节、16 个素材路由与静态安全检查全部通过。
 - 宿主契约：`npm run check:host` 对本机安装版 DSH `0.3.0-rc.2`（`app.asar`）通过，10 个插槽、slot 出口、工作区归属、输入 revision、快捷键、主题 token、composer 布局变量与 9 个宿主类片段全部匹配；另核对 `dsh-client-ui-react` 的 4 个 chunk 与 `InputBar.module.css`（前缀 `JZLxKW`）均在位。
 - 隔离真实 DSH CLI：在临时 `DSH_HOME` / `DSH_AGENTS_HOME` 使用 DSH `0.3.0-rc.2` CLI 安装临时打包的 `dsh-theme-caishen` 与 `dsh-pet-caishen` 到 `web` profile，`dsh --profile web --dump-config` 正常组合 `theme-caishen`、`pet-caishen` 与 `ui-brand-official`（`disabled: true`），无不兼容警告或跳过记录。
 - 未执行边界：本机无 Playwright，未运行 `npm run check:browser`；未启动 DSH Web 页面或桌面原生窗口进行交互式 UI 实测。
