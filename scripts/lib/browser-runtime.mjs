@@ -57,7 +57,7 @@ async function packagedReact(readHost){
 
 /** Extract only the shipped React runtime, keeping license notices. */
 export async function browserRuntime(readHost,version){
- if(version.startsWith('0.3.'))return packagedReact(readHost);
+ if(!version.startsWith('0.2.'))return packagedReact(readHost);
  const frontend='dsh-web-frontend';
  const html=await readHost(frontend,'dist/index.html');
  const src=html.match(/src="([^"]*\/assets\/index-[^"]+\.js)"/)?.[1] || html.match(/src="([^"]*assets\/index-[^"]+\.js)"/)?.[1];

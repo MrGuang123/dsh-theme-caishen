@@ -1,5 +1,13 @@
 # 发布验证
 
+## DSH 0.4.0-rc.1 兼容复查（2026-12-27，0.2.8）
+
+- **离线检查与打包**：`npm run check:release`（50 个客户端模块、17 份样式、5 个运行时文件、122 tokens、320 双语键、10 插槽、三段 `engines.dsh` 守卫及安全/工作流/外观/项目与功德检查）通过；`0.2.8` 打包 31 个文件，压缩 1,409,089 字节 / 解包 1,668,591 字节。
+- **宿主契约与夹具提取**：`npm run check:host -- "/Applications/DeepSeek Harness.app/Contents/Resources/app.asar"` 通过，DSH `0.4.0-rc.1` 保留全部 10 个插槽、slot 出口、工作区归属、输入版本、快捷键、主题覆盖、composer 布局变量与 9 个宿主类片段。`browserRuntime(readHost, "0.4.0-rc.1")` 已验证可加载独立打包的 React 19（481,078 字节）。
+- **版本范围核对**：使用 DSH `0.4.0-rc.1` 自带的 `evaluatePluginCompatibility` 核对 15 个版本样本，`>=0.2.1-rc.5 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0 || >=0.4.0-0 <0.5.0-0` 正确接受 `0.2.1-rc.5` 至 `0.4.99`（含预发布）并拒绝 `0.2.1-rc.2`、`0.5.0-rc.1`、`0.5.0`。
+- **隔离真实 DSH 运行库**：在临时 `DSH_HOME` / `DSH_AGENTS_HOME` 的 `web` profile 中离线安装最终 `dsh-theme-caishen-0.2.8.tgz`。`dsh --profile web --dump-config` 退出 0、无跳过/不兼容警告、`id: theme-caishen` 已加入且 `ui-brand-official` 已禁用。
+- **未执行范围**：未在当前环境运行 Playwright 浏览器交互矩阵（本机未安装 Playwright），未执行日常 DSH 桌面安装、登录后完整 UI 交互、已有消息会话、整包停用/卸载与桌面原生窗口验收。
+
 ## DSH 0.3.0-rc.2 兼容复查（2026-12-15，0.2.7）
 
 - 将 `engines.dsh` 从 `>=0.2.1-rc.5 <0.3.0-0 || 0.3.0-rc.1` 放宽为与配套阿财 `dsh-pet-caishen` 一致的 `>=0.2.1-rc.5 <0.3.0-0 || >=0.3.0-rc.1 <0.3.1-0`，并在 `scripts/check.mjs` 新增两段兼容线守卫；主题运行源码（`src/` 与生成的 `lib/client.js`、`lib/client.css`）无需改动。
